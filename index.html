@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NITER Campus Hub & Complain Portal</title>
+  <title>NITER Campus Hub & Complaint Portal</title>
   <style>
-    /* লোগোর কালার প্যালেট অনুযায়ী ডিজাইন */
     :root {
-      --primary-color: #2b2073; /* NITER Logo Deep Purple/Blue */
+      --primary-color: #2b2073;
       --secondary-color: #3f319c;
       --accent-color: #ffb703;
       --bg-color: #f4f6fa;
@@ -29,7 +28,6 @@
       padding-bottom: 40px;
     }
 
-    /* হেডার ও নেভিগেশন */
     header {
       background: var(--primary-color);
       color: var(--white);
@@ -52,6 +50,8 @@
       border-radius: 50%;
       background: #fff;
       padding: 2px;
+      object-fit: cover;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
     }
 
     .logo-area h1 {
@@ -59,7 +59,6 @@
       letter-spacing: 0.5px;
     }
 
-    /* ড্রপডাউন মেনু (স্কেচ অনুযায়ী) */
     .dropdown {
       position: relative;
       display: inline-block;
@@ -73,6 +72,9 @@
       border: 1px solid rgba(255,255,255,0.2);
       border-radius: 6px;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
       transition: 0.3s;
     }
 
@@ -86,7 +88,7 @@
       position: absolute;
       right: 0;
       background-color: var(--white);
-      min-width: 220px;
+      min-width: 230px;
       box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
       border-radius: 6px;
       z-index: 1000;
@@ -97,7 +99,9 @@
       color: var(--text-color);
       padding: 12px 16px;
       text-decoration: none;
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-size: 14px;
       border-bottom: 1px solid var(--border-color);
       transition: 0.2s;
@@ -112,7 +116,6 @@
       display: block;
     }
 
-    /* মূল নেভিগেশন বাটনসমূহ */
     .nav-buttons {
       display: flex;
       justify-content: center;
@@ -126,10 +129,13 @@
       color: var(--primary-color);
       border: 2px solid var(--primary-color);
       padding: 12px 25px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
       border-radius: 8px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       transition: 0.3s;
       box-shadow: 0 2px 5px rgba(0,0,0,0.05);
     }
@@ -139,7 +145,6 @@
       color: var(--white);
     }
 
-    /* ইনফো/ঘোষণা ব্যানার (এডমিন আপডেট করতে পারবেন) */
     .notice-board {
       max-width: 800px;
       margin: 0 auto 20px auto;
@@ -147,9 +152,11 @@
       border-left: 5px solid var(--primary-color);
       padding: 15px 20px;
       border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    /* কমপ্লেন শেকেস এলাকা */
     .container {
       max-width: 800px;
       margin: 0 auto;
@@ -161,10 +168,8 @@
 
     .section-title {
       color: var(--primary-color);
-      margin-bottom: 15px;
-      font-size: 22px;
-      border-bottom: 2px solid var(--border-color);
-      padding-bottom: 8px;
+      font-size: 20px;
+      font-weight: bold;
     }
 
     .complain-showcase {
@@ -175,12 +180,12 @@
       border-radius: 8px;
       padding: 15px;
       background: #fafafa;
-      margin-bottom: 20px;
+      margin: 15px 0 20px 0;
     }
 
     .complain-card {
       background: var(--white);
-      padding: 12px 15px;
+      padding: 14px 16px;
       border-radius: 6px;
       border-left: 4px solid var(--primary-color);
       margin-bottom: 12px;
@@ -192,16 +197,22 @@
       justify-content: space-between;
       font-size: 13px;
       color: #64748b;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       font-weight: 600;
+    }
+
+    .complain-header span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .complain-text {
       font-size: 15px;
       color: #334155;
+      line-height: 1.5;
     }
 
-    /* অ্যাকশন বাটনসমূহ */
     .action-buttons {
       display: flex;
       gap: 15px;
@@ -217,6 +228,11 @@
       border-radius: 6px;
       cursor: pointer;
       font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.2s;
     }
 
     .btn-main:hover {
@@ -231,7 +247,6 @@
       background: #334155;
     }
 
-    /* মডাল (পপ-আপ) স্টাইল */
     .modal {
       display: none;
       position: fixed;
@@ -254,10 +269,14 @@
 
     .close-btn {
       position: absolute;
-      top: 10px; right: 15px;
-      font-size: 20px;
+      top: 12px; right: 16px;
+      font-size: 22px;
       cursor: pointer;
       color: #888;
+    }
+
+    .close-btn:hover {
+      color: #000;
     }
 
     .form-group {
@@ -266,7 +285,7 @@
 
     .form-group label {
       display: block;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       font-size: 14px;
       font-weight: bold;
     }
@@ -276,67 +295,105 @@
       padding: 10px;
       border: 1px solid var(--border-color);
       border-radius: 6px;
+      font-size: 14px;
     }
 
     .user-badge {
       font-size: 13px;
       background: #e2e8f0;
-      padding: 4px 8px;
-      border-radius: 4px;
+      padding: 5px 10px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
     }
   </style>
 </head>
 <body>
 
-  <!-- হেডার ও স্কেচ অনুযায়ী ড্রপডাউন মেনু -->
   <header>
     <div class="logo-area">
-      <!-- নাইটার লোগো placeholder -->
-      <img src="https://www.niter.edu.bd/images/logo.png" alt="NITER Logo" onerror="this.src='https://via.placeholder.com/50?text=NITER'">
+      <img id="headerLogo" src="https://www.niter.edu.bd/images/logo.png" alt="NITER Logo">
       <h1>NITER Campus Hub</h1>
     </div>
 
     <div class="dropdown">
-      <button class="dropbtn">মেনু অপশন ☰</button>
+      <button class="dropbtn">
+        Menu Options 
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+      </button>
       <div class="dropdown-content">
-        <a href="#" onclick="openModal('visitorModal')">Visitor Login</a>
-        <a href="https://www.niter.edu.bd" target="_blank">Library</a>
-        <a href="#" onclick="openModal('adminModal')">Admin Login</a>
-        <a href="https://www.niter.edu.bd" target="_blank">NITER Official Website</a>
+        <a href="#" onclick="openModal('visitorModal')">
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          Visitor Login
+        </a>
+        <a href="https://www.niter.edu.bd" target="_blank">
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg>
+          Library
+        </a>
+        <a href="#" onclick="openModal('adminModal')">
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+          Admin Login
+        </a>
+        <a href="https://www.niter.edu.bd" target="_blank">
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+          NITER Official Website
+        </a>
       </div>
     </div>
   </header>
 
-  <!-- প্রধান বাটনসমূহ -->
   <div class="nav-buttons">
-    <button class="nav-btn" onclick="alert('Academic Info Coming Soon!')">Academic</button>
-    <button class="nav-btn" onclick="alert('Accountability Section')">Accountability</button>
-    <button class="nav-btn" onclick="alert('About NITER Info')">About NITER</button>
+    <button class="nav-btn" onclick="alert('Academic Info Section Coming Soon!')">
+      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+      Academic
+    </button>
+    <button class="nav-btn" onclick="alert('Accountability Section Coming Soon!')">
+      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-5.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+      Accountability
+    </button>
+    <button class="nav-btn" onclick="alert('About NITER Info Coming Soon!')">
+      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      About NITER
+    </button>
   </div>
 
-  <!-- ইনফরমেশন আপডেট এলাকা (এডমিন যা পরিবর্তন করবেন) -->
   <div class="notice-board">
-    <strong>📢 ক্যাম্পাস নোটিশ:</strong> <span id="siteNoticeText">নাইটার কমপ্লেন পোর্টালে স্বাগতম! আপনার অভিযোগ বা মতামত শেয়ার করুন।</span>
+    <svg class="icon-svg" style="color: var(--primary-color);" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z"/></svg>
+    <div>
+      <strong>Notice:</strong> <span id="siteNoticeText">Welcome to NITER Campus Hub & Complaint Portal! Submit your complaint or feedback here.</span>
+    </div>
   </div>
 
-  <!-- কমপ্লেন শোকেস -->
   <div class="container">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-      <h2 class="section-title" style="margin:0; border:none;">Complain Showcase</h2>
-      <span id="userInfoDisplay" class="user-badge">Not Logged In</span>
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h2 class="section-title">Complain Showcase</h2>
+      <span id="userInfoDisplay" class="user-badge">
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+        Not Logged In
+      </span>
     </div>
 
-    <div class="complain-showcase" id="complainContainer">
-      <!-- পোস্টগুলো এখানে আসবে -->
-    </div>
+    <div class="complain-showcase" id="complainContainer"></div>
 
     <div class="action-buttons">
-      <button class="btn-main" onclick="openComplainForm(false)">+ Add Complain</button>
-      <button class="btn-main btn-anon" onclick="openComplainForm(true)">🥸 Anonymous Post</button>
+      <button class="btn-main" onclick="openComplainForm(false)">
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+        Add Complaint
+      </button>
+      <button class="btn-main btn-anon" onclick="openComplainForm(true)">
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-10 10c0 5.52 4.48 10 10 10s10-4.48 10-10a10 10 0 0 0-10-10zm0 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+        Anonymous Post
+      </button>
     </div>
   </div>
 
-  <!-- ১. ভিজিটর লগইন মডাল -->
   <div class="modal" id="visitorModal">
     <div class="modal-content">
       <span class="close-btn" onclick="closeModal('visitorModal')">&times;</span>
@@ -344,32 +401,30 @@
       <br>
       <div class="form-group">
         <label>Your Name:</label>
-        <input type="text" id="visitorName" placeholder="Enter your name">
+        <input type="text" id="visitorName" placeholder="Enter your full name">
       </div>
       <div class="form-group">
         <label>Visitor/Student ID:</label>
-        <input type="text" id="visitorId" placeholder="Enter your ID">
+        <input type="text" id="visitorId" placeholder="Enter your ID number">
       </div>
       <button class="btn-main" onclick="saveVisitorLogin()">Login</button>
     </div>
   </div>
 
-  <!-- ২. কমপ্লেন দেওয়ার মডাল -->
   <div class="modal" id="complainModal">
     <div class="modal-content">
       <span class="close-btn" onclick="closeModal('complainModal')">&times;</span>
-      <h3 id="complainFormTitle">Submit Complain</h3>
+      <h3 id="complainFormTitle">Submit Complaint</h3>
       <br>
       <div class="form-group">
-        <label>Complaint Detail:</label>
-        <textarea id="complainText" rows="4" placeholder="আপনার অভিযোগ বিস্তারিত লিখুন..."></textarea>
+        <label>Complaint Details:</label>
+        <textarea id="complainText" rows="4" placeholder="Write your complaint in detail..."></textarea>
       </div>
       <input type="hidden" id="isAnonymousInput" value="false">
-      <button class="btn-main" onclick="submitComplain()">Post Complain</button>
+      <button class="btn-main" onclick="submitComplain()">Post Complaint</button>
     </div>
   </div>
 
-  <!-- ৩. এডমিন লগইন মডাল -->
   <div class="modal" id="adminModal">
     <div class="modal-content">
       <span class="close-btn" onclick="closeModal('adminModal')">&times;</span>
@@ -387,29 +442,32 @@
     </div>
   </div>
 
-  <!-- ৪. এডমিন প্যানেল মডাল -->
   <div class="modal" id="adminPanelModal">
     <div class="modal-content">
       <span class="close-btn" onclick="closeModal('adminPanelModal')">&times;</span>
       <h3>Admin Control Panel</h3>
       <br>
       <div class="form-group">
-        <label>Update Announcement / Basic Info:</label>
+        <label>Update Logo Image URL:</label>
+        <input type="text" id="adminLogoInput" placeholder="Enter Logo Image URL">
+      </div>
+      <div class="form-group">
+        <label>Update Announcement / Info:</label>
         <textarea id="adminNoticeInput" rows="3"></textarea>
       </div>
-      <button class="btn-main" onclick="updateNotice()">Update Info</button>
+      <button class="btn-main" onclick="updateAdminSettings()">Save Changes</button>
     </div>
   </div>
 
   <script>
-    // LocalStorage Data Management
     let complaints = JSON.parse(localStorage.getItem('niter_complaints')) || [];
     let currentUser = JSON.parse(localStorage.getItem('niter_user')) || null;
-    let siteNotice = localStorage.getItem('niter_notice') || "নাইটার কমপ্লেন পোর্টালে স্বাগতম! আপনার অভিযোগ বা মতামত শেয়ার করুন।";
+    let siteNotice = localStorage.getItem('niter_notice') || "Welcome to NITER Campus Hub & Complaint Portal! Submit your complaint or feedback here.";
+    let siteLogo = localStorage.getItem('niter_logo') || "https://www.niter.edu.bd/images/logo.png";
 
-    // Initialize Site Data
     window.onload = function() {
       document.getElementById('siteNoticeText').innerText = siteNotice;
+      document.getElementById('headerLogo').src = siteLogo;
       updateUserDisplay();
       renderComplaints();
     };
@@ -417,27 +475,25 @@
     function updateUserDisplay() {
       const display = document.getElementById('userInfoDisplay');
       if(currentUser) {
-        display.innerText = `Logged in: ${currentUser.name} (${currentUser.id})`;
+        display.innerHTML = `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg> Logged in: ${currentUser.name} (${currentUser.id})`;
         display.style.background = '#dcfce7';
         display.style.color = '#15803d';
       } else {
-        display.innerText = 'Not Logged In';
+        display.innerHTML = `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg> Not Logged In`;
         display.style.background = '#e2e8f0';
         display.style.color = '#475569';
       }
     }
 
-    // Modal Control
     function openModal(id) { document.getElementById(id).style.display = 'flex'; }
     function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 
-    // Visitor Login Logic
     function saveVisitorLogin() {
       const name = document.getElementById('visitorName').value.trim();
       const id = document.getElementById('visitorId').value.trim();
 
       if(!name || !id) {
-        alert('দয়া করে নাম এবং আইডি উভয়ই ইনপুট দিন।');
+        alert('Please enter both Name and ID.');
         return;
       }
 
@@ -445,19 +501,18 @@
       localStorage.setItem('niter_user', JSON.stringify(currentUser));
       updateUserDisplay();
       closeModal('visitorModal');
-      alert('লগইন সফল হয়েছে!');
+      alert('Login successful!');
     }
 
-    // Complain Form Logic
     function openComplainForm(isAnon) {
       if(!isAnon && !currentUser) {
-        alert('পাবলিক পোস্ট করতে প্রথমে Visitor Login করুন। অথবা Anonymous Post ব্যবহার করুন।');
+        alert('Please login as Visitor first or select Anonymous Post.');
         openModal('visitorModal');
         return;
       }
       
       document.getElementById('isAnonymousInput').value = isAnon;
-      document.getElementById('complainFormTitle').innerText = isAnon ? "Anonymous Post" : "Submit Public Complain";
+      document.getElementById('complainFormTitle').innerText = isAnon ? "Anonymous Post" : "Submit Public Complaint";
       openModal('complainModal');
     }
 
@@ -466,7 +521,7 @@
       const isAnon = document.getElementById('isAnonymousInput').value === "true";
 
       if(!text) {
-        alert('অভিযোগের বিবরণ লিখুন।');
+        alert('Please enter complaint details.');
         return;
       }
 
@@ -474,7 +529,7 @@
         author: isAnon ? "Anonymous User" : currentUser.name,
         authorId: isAnon ? "Hidden" : currentUser.id,
         text: text,
-        date: new Date().toLocaleDateString('bn-BD')
+        date: new Date().toLocaleDateString('en-US')
       };
 
       complaints.unshift(newComplain);
@@ -490,7 +545,7 @@
       container.innerHTML = '';
 
       if(complaints.length === 0) {
-        container.innerHTML = '<p style="text-align:center; color:#888;">কোনো কমপ্লেন পোস্ট পাওয়া যায়নি।</p>';
+        container.innerHTML = '<p style="text-align:center; color:#888; padding-top:20px;">No complaints found.</p>';
         return;
       }
 
@@ -499,8 +554,14 @@
         card.className = 'complain-card';
         card.innerHTML = `
           <div class="complain-header">
-            <span>👤 ${item.author} ${item.authorId !== 'Hidden' ? `(ID: ${item.authorId})` : ''}</span>
-            <span>📅 ${item.date}</span>
+            <span>
+              <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+              ${item.author} ${item.authorId !== 'Hidden' ? `(ID: ${item.authorId})` : ''}
+            </span>
+            <span>
+              <svg class="icon-svg" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+              ${item.date}
+            </span>
           </div>
           <div class="complain-text">${item.text}</div>
         `;
@@ -508,7 +569,6 @@
       });
     }
 
-    // Admin Panel Logic
     function adminLogin() {
       const user = document.getElementById('adminUser').value;
       const pass = document.getElementById('adminPass').value;
@@ -516,23 +576,32 @@
       if(user === 'niter15' && pass === '@580641') {
         closeModal('adminModal');
         document.getElementById('adminNoticeInput').value = siteNotice;
+        document.getElementById('adminLogoInput').value = siteLogo;
         openModal('adminPanelModal');
       } else {
-        alert('ভুল ইউজারনেম বা পাসওয়ার্ড!');
+        alert('Invalid Username or Password!');
       }
     }
 
-    function updateNotice() {
+    function updateAdminSettings() {
       const newNotice = document.getElementById('adminNoticeInput').value.trim();
+      const newLogo = document.getElementById('adminLogoInput').value.trim();
+
       if(newNotice) {
         siteNotice = newNotice;
         localStorage.setItem('niter_notice', siteNotice);
         document.getElementById('siteNoticeText').innerText = siteNotice;
-        closeModal('adminPanelModal');
-        alert('তথ্য সফলভাবে আপডেট করা হয়েছে!');
       }
+
+      if(newLogo) {
+        siteLogo = newLogo;
+        localStorage.setItem('niter_logo', siteLogo);
+        document.getElementById('headerLogo').src = siteLogo;
+      }
+
+      closeModal('adminPanelModal');
+      alert('Info updated successfully!');
     }
   </script>
 </body>
 </html>
-
