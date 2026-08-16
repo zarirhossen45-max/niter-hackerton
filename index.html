@@ -9,7 +9,7 @@
       --primary-color: #2b2073;
       --secondary-color: #3f319c;
       --accent-color: #ffb703;
-      --bg-color: #f4f6fa;
+      --bg-color: #f6f8fc;
       --text-color: #1e1e2d;
       --white: #ffffff;
       --border-color: #e2e8f0;
@@ -19,7 +19,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
     }
 
     body {
@@ -35,7 +35,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
 
     .logo-area {
@@ -45,18 +45,19 @@
     }
 
     .logo-area img {
-      width: 50px;
-      height: 50px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: #fff;
       padding: 2px;
       object-fit: cover;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
     }
 
     .logo-area h1 {
       font-size: 20px;
-      letter-spacing: 0.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
     }
 
     .dropdown {
@@ -69,8 +70,9 @@
       color: var(--white);
       padding: 10px 18px;
       font-size: 14px;
+      font-weight: 600;
       border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 6px;
+      border-radius: 8px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -89,8 +91,8 @@
       right: 0;
       background-color: var(--white);
       min-width: 230px;
-      box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
-      border-radius: 6px;
+      box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
+      border-radius: 10px;
       z-index: 1000;
       overflow: hidden;
     }
@@ -101,8 +103,9 @@
       text-decoration: none;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       font-size: 14px;
+      font-weight: 500;
       border-bottom: 1px solid var(--border-color);
       transition: 0.2s;
     }
@@ -116,68 +119,106 @@
       display: block;
     }
 
-    .nav-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 15px;
-      margin: 25px 20px;
-      flex-wrap: wrap;
+    .hero-section {
+      text-align: center;
+      margin: 35px 20px 25px 20px;
     }
 
-    .nav-btn {
-      background-color: var(--white);
+    .hero-section h2 {
       color: var(--primary-color);
-      border: 2px solid var(--primary-color);
-      padding: 12px 25px;
-      font-size: 15px;
-      font-weight: bold;
-      border-radius: 8px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: 0.3s;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
     }
 
-    .nav-btn:hover {
-      background-color: var(--primary-color);
-      color: var(--white);
+    .hero-section p {
+      color: #64748b;
+      font-size: 15px;
+    }
+
+    .nav-cards {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      max-width: 650px;
+      margin: 0 auto 30px auto;
+      padding: 0 15px;
+    }
+
+    .card-btn {
+      width: 100%;
+      background: var(--white);
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 25px rgba(43, 32, 115, 0.12);
+      border-color: #cbd5e1;
+    }
+
+    .card-icon {
+      font-size: 46px;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+
+    .card-title {
+      color: var(--primary-color);
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      color: #64748b;
+      font-size: 14px;
     }
 
     .notice-board {
-      max-width: 800px;
-      margin: 0 auto 20px auto;
-      background: #e0e7ff;
+      max-width: 650px;
+      margin: 0 auto 25px auto;
+      background: #eef2ff;
       border-left: 5px solid var(--primary-color);
       padding: 15px 20px;
-      border-radius: 6px;
+      border-radius: 8px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .container {
-      max-width: 800px;
+      max-width: 650px;
       margin: 0 auto;
       background: var(--white);
       padding: 25px;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+      border: 1px solid #e2e8f0;
     }
 
     .section-title {
       color: var(--primary-color);
       font-size: 20px;
-      font-weight: bold;
+      font-weight: 700;
     }
 
     .complain-showcase {
-      min-height: 250px;
-      max-height: 400px;
+      min-height: 220px;
+      max-height: 380px;
       overflow-y: auto;
       border: 1px solid var(--border-color);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 15px;
       background: #fafafa;
       margin: 15px 0 20px 0;
@@ -186,7 +227,7 @@
     .complain-card {
       background: var(--white);
       padding: 14px 16px;
-      border-radius: 6px;
+      border-radius: 8px;
       border-left: 4px solid var(--primary-color);
       margin-bottom: 12px;
       box-shadow: 0 2px 4px rgba(0,0,0,0.03);
@@ -201,12 +242,6 @@
       font-weight: 600;
     }
 
-    .complain-header span {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
     .complain-text {
       font-size: 15px;
       color: #334155;
@@ -215,7 +250,7 @@
 
     .action-buttons {
       display: flex;
-      gap: 15px;
+      gap: 12px;
     }
 
     .btn-main {
@@ -225,9 +260,9 @@
       border: none;
       padding: 12px;
       font-size: 15px;
-      border-radius: 6px;
+      border-radius: 8px;
       cursor: pointer;
-      font-weight: bold;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -261,7 +296,7 @@
     .modal-content {
       background: var(--white);
       padding: 25px;
-      border-radius: 10px;
+      border-radius: 14px;
       width: 90%;
       max-width: 450px;
       position: relative;
@@ -269,7 +304,7 @@
 
     .close-btn {
       position: absolute;
-      top: 12px; right: 16px;
+      top: 14px; right: 18px;
       font-size: 22px;
       cursor: pointer;
       color: #888;
@@ -287,25 +322,26 @@
       display: block;
       margin-bottom: 6px;
       font-size: 14px;
-      font-weight: bold;
+      font-weight: 600;
     }
 
     .form-group input, .form-group textarea {
       width: 100%;
       padding: 10px;
       border: 1px solid var(--border-color);
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 14px;
     }
 
     .user-badge {
       font-size: 13px;
       background: #e2e8f0;
-      padding: 5px 10px;
+      padding: 5px 12px;
       border-radius: 20px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      font-weight: 600;
     }
 
     .icon-svg {
@@ -325,47 +361,53 @@
 
     <div class="dropdown">
       <button class="dropbtn">
-        Menu Options 
+        Menu
         <svg class="icon-svg" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
       </button>
       <div class="dropdown-content">
         <a href="#" onclick="openModal('visitorModal')">
-          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-          Visitor Login
+          <span>👤</span> Visitor Login
         </a>
         <a href="https://www.niter.edu.bd" target="_blank">
-          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg>
-          Library
+          <span>📚</span> Library
         </a>
         <a href="#" onclick="openModal('adminModal')">
-          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
-          Admin Login
+          <span>🔒</span> Admin Login
         </a>
         <a href="https://www.niter.edu.bd" target="_blank">
-          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
-          NITER Official Website
+          <span>🌐</span> NITER Official Website
         </a>
       </div>
     </div>
   </header>
 
-  <div class="nav-buttons">
-    <button class="nav-btn" onclick="alert('Academic Info Section Coming Soon!')">
-      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
-      Academic
-    </button>
-    <button class="nav-btn" onclick="alert('Accountability Section Coming Soon!')">
-      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-5.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
-      Accountability
-    </button>
-    <button class="nav-btn" onclick="alert('About NITER Info Coming Soon!')">
-      <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-      About NITER
-    </button>
+  <div class="hero-section">
+    <h2>Welcome to NITER Campus Hub</h2>
+    <p>Explore academic, student and institutional information.</p>
+  </div>
+
+  <div class="nav-cards">
+    <div class="card-btn" onclick="alert('Academic Section')">
+      <div class="card-icon">📚</div>
+      <div class="card-title">Academic</div>
+      <div class="card-desc">Explore departments, courses, routines and notices.</div>
+    </div>
+
+    <div class="card-btn" onclick="alert('Accountability Section')">
+      <div class="card-icon">🎓</div>
+      <div class="card-title">Accountability</div>
+      <div class="card-desc">Student information, activities, FAQ and community posts.</div>
+    </div>
+
+    <div class="card-btn" onclick="alert('About NITER Section')">
+      <div class="card-icon">🏛️</div>
+      <div class="card-title">About NITER</div>
+      <div class="card-desc">Overview, history, campus life, and institutional details.</div>
+    </div>
   </div>
 
   <div class="notice-board">
-    <svg class="icon-svg" style="color: var(--primary-color);" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z"/></svg>
+    <span style="font-size: 20px;">📢</span>
     <div>
       <strong>Notice:</strong> <span id="siteNoticeText">Welcome to NITER Campus Hub & Complaint Portal! Submit your complaint or feedback here.</span>
     </div>
@@ -374,22 +416,17 @@
   <div class="container">
     <div style="display: flex; justify-content: space-between; align-items: center;">
       <h2 class="section-title">Complain Showcase</h2>
-      <span id="userInfoDisplay" class="user-badge">
-        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
-        Not Logged In
-      </span>
+      <span id="userInfoDisplay" class="user-badge">Not Logged In</span>
     </div>
 
     <div class="complain-showcase" id="complainContainer"></div>
 
     <div class="action-buttons">
       <button class="btn-main" onclick="openComplainForm(false)">
-        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
-        Add Complaint
+        <span>➕</span> Add Complaint
       </button>
       <button class="btn-main btn-anon" onclick="openComplainForm(true)">
-        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-10 10c0 5.52 4.48 10 10 10s10-4.48 10-10a10 10 0 0 0-10-10zm0 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
-        Anonymous Post
+        <span>🥸</span> Anonymous Post
       </button>
     </div>
   </div>
@@ -448,8 +485,8 @@
       <h3>Admin Control Panel</h3>
       <br>
       <div class="form-group">
-        <label>Update Logo Image URL:</label>
-        <input type="text" id="adminLogoInput" placeholder="Enter Logo Image URL">
+        <label>Upload Logo Image File:</label>
+        <input type="file" id="adminLogoFileInput" accept="image/*">
       </div>
       <div class="form-group">
         <label>Update Announcement / Info:</label>
@@ -475,11 +512,11 @@
     function updateUserDisplay() {
       const display = document.getElementById('userInfoDisplay');
       if(currentUser) {
-        display.innerHTML = `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg> Logged in: ${currentUser.name} (${currentUser.id})`;
+        display.innerText = `Logged in: ${currentUser.name} (${currentUser.id})`;
         display.style.background = '#dcfce7';
         display.style.color = '#15803d';
       } else {
-        display.innerHTML = `<svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg> Not Logged In`;
+        display.innerText = 'Not Logged In';
         display.style.background = '#e2e8f0';
         display.style.color = '#475569';
       }
@@ -554,14 +591,8 @@
         card.className = 'complain-card';
         card.innerHTML = `
           <div class="complain-header">
-            <span>
-              <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
-              ${item.author} ${item.authorId !== 'Hidden' ? `(ID: ${item.authorId})` : ''}
-            </span>
-            <span>
-              <svg class="icon-svg" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
-              ${item.date}
-            </span>
+            <span>👤 ${item.author} ${item.authorId !== 'Hidden' ? `(ID: ${item.authorId})` : ''}</span>
+            <span>📅 ${item.date}</span>
           </div>
           <div class="complain-text">${item.text}</div>
         `;
@@ -576,7 +607,6 @@
       if(user === 'niter15' && pass === '@580641') {
         closeModal('adminModal');
         document.getElementById('adminNoticeInput').value = siteNotice;
-        document.getElementById('adminLogoInput').value = siteLogo;
         openModal('adminPanelModal');
       } else {
         alert('Invalid Username or Password!');
@@ -585,7 +615,7 @@
 
     function updateAdminSettings() {
       const newNotice = document.getElementById('adminNoticeInput').value.trim();
-      const newLogo = document.getElementById('adminLogoInput').value.trim();
+      const logoFile = document.getElementById('adminLogoFileInput').files[0];
 
       if(newNotice) {
         siteNotice = newNotice;
@@ -593,14 +623,18 @@
         document.getElementById('siteNoticeText').innerText = siteNotice;
       }
 
-      if(newLogo) {
-        siteLogo = newLogo;
-        localStorage.setItem('niter_logo', siteLogo);
-        document.getElementById('headerLogo').src = siteLogo;
+      if(logoFile) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          siteLogo = e.target.result;
+          localStorage.setItem('niter_logo', siteLogo);
+          document.getElementById('headerLogo').src = siteLogo;
+        };
+        reader.readAsDataURL(logoFile);
       }
 
       closeModal('adminPanelModal');
-      alert('Info updated successfully!');
+      alert('Settings updated successfully!');
     }
   </script>
 </body>
