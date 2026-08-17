@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NITER Campus Hub & Complaint Portal</title>
+  <title>NITER Campus Hub</title>
+
   <style>
     :root {
       --primary-color: #2b2073;
@@ -25,7 +26,7 @@
     body {
       background-color: var(--bg-color);
       color: var(--text-color);
-      padding-bottom: 40px;
+      padding-bottom: 90px;
     }
 
     header {
@@ -45,19 +46,12 @@
     }
 
     .logo-area img {
-      width: 48px;
-      height: 48px;
+      width: 45px;
+      height: 45px;
       border-radius: 50%;
       background: #fff;
       padding: 2px;
       object-fit: cover;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-    }
-
-    .logo-area h1 {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
     }
 
     .dropdown {
@@ -68,7 +62,7 @@
     .dropbtn {
       background-color: var(--secondary-color);
       color: var(--white);
-      padding: 10px 18px;
+      padding: 10px 16px;
       font-size: 14px;
       font-weight: 600;
       border: 1px solid rgba(255,255,255,0.2);
@@ -77,12 +71,6 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      transition: 0.3s;
-    }
-
-    .dropbtn:hover {
-      background-color: var(--accent-color);
-      color: #000;
     }
 
     .dropdown-content {
@@ -90,7 +78,7 @@
       position: absolute;
       right: 0;
       background-color: var(--white);
-      min-width: 230px;
+      min-width: 210px;
       box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
       border-radius: 10px;
       z-index: 1000;
@@ -103,11 +91,9 @@
       text-decoration: none;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-size: 14px;
-      font-weight: 500;
       border-bottom: 1px solid var(--border-color);
-      transition: 0.2s;
     }
 
     .dropdown-content a:hover {
@@ -119,174 +105,201 @@
       display: block;
     }
 
-    .hero-section {
-      text-align: center;
-      margin: 35px 20px 25px 20px;
-    }
-
-    .hero-section h2 {
-      color: var(--primary-color);
-      font-size: 28px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .hero-section p {
-      color: #64748b;
-      font-size: 15px;
-    }
-
-    .nav-cards {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
+    .container {
       max-width: 650px;
-      margin: 0 auto 30px auto;
+      margin: 30px auto;
       padding: 0 15px;
     }
 
-    .card-btn {
-      width: 100%;
+    /* Accordion Card Style */
+    .accordion-card {
       background: var(--white);
-      border: 1px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 24px;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.04);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
       transition: all 0.3s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
     }
 
-    .card-btn:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 25px rgba(43, 32, 115, 0.12);
-      border-color: #cbd5e1;
-    }
-
-    .card-icon {
-      font-size: 46px;
-      margin-bottom: 10px;
-      line-height: 1;
-    }
-
-    .card-title {
-      color: var(--primary-color);
-      font-size: 22px;
+    .accordion-header {
+      padding: 20px 24px;
+      font-size: 20px;
       font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .card-desc {
-      color: #64748b;
-      font-size: 14px;
-    }
-
-    .notice-board {
-      max-width: 650px;
-      margin: 0 auto 25px auto;
-      background: #eef2ff;
-      border-left: 5px solid var(--primary-color);
-      padding: 15px 20px;
-      border-radius: 8px;
+      color: var(--primary-color);
       display: flex;
+      justify-content: space-between;
       align-items: center;
+      cursor: pointer;
+      user-select: none;
+      background: #ffffff;
+      transition: background 0.2s;
+    }
+
+    .accordion-header:hover {
+      background: #f8fafc;
+    }
+
+    .arrow-icon {
+      font-size: 14px;
+      transition: transform 0.3s ease;
+      color: #64748b;
+    }
+
+    .accordion-card.active .arrow-icon {
+      transform: rotate(180deg);
+      color: var(--primary-color);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      background: #fafbfc;
+      border-top: 1px solid transparent;
+    }
+
+    .accordion-card.active .accordion-content {
+      max-height: 1200px;
+      padding: 20px 24px;
+      border-top-color: var(--border-color);
+    }
+
+    /* Sub-buttons Grid */
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
       gap: 12px;
     }
 
-    .container {
-      max-width: 650px;
-      margin: 0 auto;
+    .sub-btn {
       background: var(--white);
-      padding: 25px;
-      border-radius: 18px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
-      border: 1px solid #e2e8f0;
-    }
-
-    .section-title {
+      border: 1px solid var(--border-color);
+      padding: 14px;
+      border-radius: 12px;
+      text-align: center;
+      text-decoration: none;
       color: var(--primary-color);
-      font-size: 20px;
       font-weight: 700;
+      transition: 0.2s;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+      display: block;
     }
 
-    .complain-showcase {
-      min-height: 220px;
-      max-height: 380px;
+    .sub-btn:hover {
+      background: var(--primary-color);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* Complain Showcase Box */
+    .complain-box {
+      min-height: 140px;
+      max-height: 250px;
       overflow-y: auto;
       border: 1px solid var(--border-color);
       border-radius: 10px;
-      padding: 15px;
-      background: #fafafa;
-      margin: 15px 0 20px 0;
+      padding: 12px;
+      background: #ffffff;
+      margin-bottom: 15px;
     }
 
-    .complain-card {
-      background: var(--white);
-      padding: 14px 16px;
+    .complain-item {
+      background: #f8fafc;
+      padding: 10px 12px;
       border-radius: 8px;
       border-left: 4px solid var(--primary-color);
-      margin-bottom: 12px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 1.4;
     }
 
-    .complain-header {
+    .btn-group {
       display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      color: #64748b;
-      margin-bottom: 8px;
-      font-weight: 600;
+      gap: 10px;
     }
 
-    .complain-text {
-      font-size: 15px;
-      color: #334155;
-      line-height: 1.5;
-    }
-
-    .action-buttons {
-      display: flex;
-      gap: 12px;
-    }
-
-    .btn-main {
+    .btn-action {
       flex: 1;
-      background: var(--primary-color);
-      color: var(--white);
-      border: none;
       padding: 12px;
-      font-size: 15px;
+      border: none;
       border-radius: 8px;
-      cursor: pointer;
+      background: var(--primary-color);
+      color: white;
       font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      cursor: pointer;
       transition: 0.2s;
     }
 
-    .btn-main:hover {
-      background: var(--secondary-color);
-    }
-
-    .btn-anon {
+    .btn-action.anon {
       background: #475569;
     }
 
-    .btn-anon:hover {
-      background: #334155;
+    .btn-action:hover {
+      opacity: 0.9;
     }
 
+    /* Timeline Section UI */
+    .timeline {
+      position: relative;
+      padding: 10px 0;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .timeline-badge {
+      background: var(--primary-color);
+      color: var(--white);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .timeline-content {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .timeline-content h4 {
+      color: var(--primary-color);
+      margin-bottom: 4px;
+    }
+
+    .timeline-content p {
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    /* Bottom Notice Bar */
+    .notice-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #eef2ff;
+      border-top: 3px solid var(--primary-color);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.06);
+      z-index: 999;
+    }
+
+    /* Modals */
     .modal {
       display: none;
       position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
+      top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(0,0,0,0.5);
       justify-content: center;
       align-items: center;
@@ -294,347 +307,281 @@
     }
 
     .modal-content {
-      background: var(--white);
+      background: white;
       padding: 25px;
       border-radius: 14px;
       width: 90%;
       max-width: 450px;
-      position: relative;
     }
 
-    .close-btn {
-      position: absolute;
-      top: 14px; right: 18px;
-      font-size: 22px;
-      cursor: pointer;
-      color: #888;
-    }
-
-    .close-btn:hover {
-      color: #000;
-    }
-
-    .form-group {
-      margin-bottom: 15px;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .form-group input, .form-group textarea {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      font-size: 14px;
-    }
-
-    .user-badge {
-      font-size: 13px;
-      background: #e2e8f0;
-      padding: 5px 12px;
-      border-radius: 20px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 600;
-    }
-
-    .icon-svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; }
   </style>
 </head>
 <body>
 
+  <!-- Header Section -->
   <header>
     <div class="logo-area">
       <img id="headerLogo" src="https://www.niter.edu.bd/images/logo.png" alt="NITER Logo">
-      <h1>NITER Campus Hub</h1>
+      <h2 style="font-size: 18px;">NITER Campus Hub</h2>
     </div>
 
     <div class="dropdown">
-      <button class="dropbtn">
-        Menu
-        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
-      </button>
+      <button class="dropbtn">Menu ☰</button>
       <div class="dropdown-content">
-        <a href="#" onclick="openModal('visitorModal')">
-          <span>👤</span> Visitor Login
-        </a>
-        <a href="https://www.niter.edu.bd" target="_blank">
-          <span>📚</span> Library
-        </a>
-        <a href="#" onclick="openModal('adminModal')">
-          <span>🔒</span> Admin Login
-        </a>
-        <a href="https://www.niter.edu.bd" target="_blank">
-          <span>🌐</span> NITER Official Website
-        </a>
+        <a href="#" onclick="openModal('visitorModal')">👤 Visitor Login</a>
+        <a href="https://www.niter.edu.bd" target="_blank">📚 Library</a>
+        <a href="#" onclick="openModal('adminModal')">🔒 Admin Login</a>
+        <a href="https://www.niter.edu.bd" target="_blank">🌐 NITER Official Website</a>
       </div>
     </div>
   </header>
 
-  <div class="hero-section">
-    <h2>Welcome to NITER Campus Hub</h2>
-    <p>Explore academic, student and institutional information.</p>
+  <div class="container">
+
+    <!-- 1. Academic Card -->
+    <div class="accordion-card">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span>📚 Academic</span>
+        <span class="arrow-icon">▼</span>
+      </div>
+      <div class="accordion-content">
+        <div class="sub-grid">
+          <a id="linkNotes" href="#" target="_blank" class="sub-btn">📖 Notes</a>
+          <a id="linkSyllabus" href="#" target="_blank" class="sub-btn">📋 Syllabus</a>
+          <a id="linkBook" href="#" target="_blank" class="sub-btn">📚 Book</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Accountability Card -->
+    <div class="accordion-card">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span>🎓 Accountability</span>
+        <span class="arrow-icon">▼</span>
+      </div>
+      <div class="accordion-content">
+        <div class="complain-box" id="complainContainer">
+          <!-- Complaints will load here locally -->
+        </div>
+        <div class="btn-group">
+          <button class="btn-action" onclick="openComplainForm(false)">+ Add Complain</button>
+          <button class="btn-action anon" onclick="openComplainForm(true)">🥸 Anonymous Post</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. About NITER Card -->
+    <div class="accordion-card">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span>🏛️ About NITER</span>
+        <span class="arrow-icon">▼</span>
+      </div>
+      <div class="accordion-content">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-badge">January 1979</div>
+            <div class="timeline-content">
+              <h4>🌱 The Beginning</h4>
+              <p>The institution began its journey as the Textile Industry Development Center (TIDC).</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-badge">1994 – 2007</div>
+            <div class="timeline-content">
+              <h4>🏛️ NITTRAD Era</h4>
+              <p>Operated under National Institute of Textile Training, Research and Design (NITTRAD).</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-badge">September 2008</div>
+            <div class="timeline-content">
+              <h4>🤝 Public-Private Partnership</h4>
+              <p>Management handed over to BTMA under Public-Private Partnership framework.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-badge">2010 – 2011</div>
+            <div class="timeline-content">
+              <h4>🎓 University of Dhaka Affiliation</h4>
+              <p>Offered B.Sc. degrees as a constituent institute of the University of Dhaka.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Student Bus Tracking Card -->
+    <div class="accordion-card">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span>🚌 Student Bus Tracking</span>
+        <span class="arrow-icon">▼</span>
+      </div>
+      <div class="accordion-content">
+        <div class="sub-grid">
+          <button class="sub-btn" onclick="alert('Farmgate Bus Schedule Link Loading...')">🚌 Farmgate</button>
+          <button class="sub-btn" onclick="alert('Uttara Bus Schedule Link Loading...')">🚌 Uttara</button>
+        </div>
+      </div>
+    </div>
+
   </div>
 
-  <div class="nav-cards">
-    <div class="card-btn" onclick="alert('Academic Section')">
-      <div class="card-icon">📚</div>
-      <div class="card-title">Academic</div>
-      <div class="card-desc">Explore departments, courses, routines and notices.</div>
-    </div>
-
-    <div class="card-btn" onclick="alert('Accountability Section')">
-      <div class="card-icon">🎓</div>
-      <div class="card-title">Accountability</div>
-      <div class="card-desc">Student information, activities, FAQ and community posts.</div>
-    </div>
-
-    <div class="card-btn" onclick="alert('About NITER Section')">
-      <div class="card-icon">🏛️</div>
-      <div class="card-title">About NITER</div>
-      <div class="card-desc">Overview, history, campus life, and institutional details.</div>
-    </div>
-  </div>
-
-  <div class="notice-board">
+  <!-- 5. Bottom Notice Bar -->
+  <div class="notice-bar">
     <span style="font-size: 20px;">📢</span>
     <div>
-      <strong>Notice:</strong> <span id="siteNoticeText">Welcome to NITER Campus Hub & Complaint Portal! Submit your complaint or feedback here.</span>
+      <strong>Notice:</strong> <span id="siteNoticeText">Welcome to NITER Campus Hub!</span>
     </div>
   </div>
 
-  <div class="container">
-    <div style="display: flex; justify-content: space-between; align-items: center;">
-      <h2 class="section-title">Complain Showcase</h2>
-      <span id="userInfoDisplay" class="user-badge">Not Logged In</span>
-    </div>
-
-    <div class="complain-showcase" id="complainContainer"></div>
-
-    <div class="action-buttons">
-      <button class="btn-main" onclick="openComplainForm(false)">
-        <span>➕</span> Add Complaint
-      </button>
-      <button class="btn-main btn-anon" onclick="openComplainForm(true)">
-        <span>🥸</span> Anonymous Post
-      </button>
-    </div>
-  </div>
-
-  <div class="modal" id="visitorModal">
-    <div class="modal-content">
-      <span class="close-btn" onclick="closeModal('visitorModal')">&times;</span>
-      <h3>Visitor Login</h3>
-      <br>
-      <div class="form-group">
-        <label>Your Name:</label>
-        <input type="text" id="visitorName" placeholder="Enter your full name">
-      </div>
-      <div class="form-group">
-        <label>Visitor/Student ID:</label>
-        <input type="text" id="visitorId" placeholder="Enter your ID number">
-      </div>
-      <button class="btn-main" onclick="saveVisitorLogin()">Login</button>
-    </div>
-  </div>
-
-  <div class="modal" id="complainModal">
-    <div class="modal-content">
-      <span class="close-btn" onclick="closeModal('complainModal')">&times;</span>
-      <h3 id="complainFormTitle">Submit Complaint</h3>
-      <br>
-      <div class="form-group">
-        <label>Complaint Details:</label>
-        <textarea id="complainText" rows="4" placeholder="Write your complaint in detail..."></textarea>
-      </div>
-      <input type="hidden" id="isAnonymousInput" value="false">
-      <button class="btn-main" onclick="submitComplain()">Post Complaint</button>
-    </div>
-  </div>
-
+  <!-- Admin Login Modal -->
   <div class="modal" id="adminModal">
     <div class="modal-content">
-      <span class="close-btn" onclick="closeModal('adminModal')">&times;</span>
-      <h3>Admin Login</h3>
-      <br>
-      <div class="form-group">
-        <label>Username:</label>
-        <input type="text" id="adminUser" placeholder="Username">
-      </div>
-      <div class="form-group">
-        <label>Password:</label>
-        <input type="password" id="adminPass" placeholder="Password">
-      </div>
-      <button class="btn-main" onclick="adminLogin()">Login as Admin</button>
+      <h3>Admin Login</h3><br>
+      <div class="form-group"><label>User:</label><input type="text" id="adminUser"></div>
+      <div class="form-group"><label>Password:</label><input type="password" id="adminPass"></div>
+      <button class="btn-action" onclick="adminLogin()">Login</button>
+      <button class="btn-action anon" style="margin-top:6px;" onclick="closeModal('adminModal')">Close</button>
     </div>
   </div>
 
+  <!-- Admin Control Panel Modal -->
   <div class="modal" id="adminPanelModal">
-    <div class="modal-content">
-      <span class="close-btn" onclick="closeModal('adminPanelModal')">&times;</span>
-      <h3>Admin Control Panel</h3>
-      <br>
+    <div class="modal-content" style="max-height: 80vh; overflow-y: auto;">
+      <h3>Admin Control Panel</h3><br>
       <div class="form-group">
         <label>Upload Logo Image File:</label>
-        <input type="file" id="adminLogoFileInput" accept="image/*">
+        <input type="file" id="adminLogoInput" accept="image/*">
       </div>
       <div class="form-group">
-        <label>Update Announcement / Info:</label>
-        <textarea id="adminNoticeInput" rows="3"></textarea>
+        <label>Update Notice Text:</label>
+        <textarea id="adminNoticeInput" rows="2"></textarea>
       </div>
-      <button class="btn-main" onclick="updateAdminSettings()">Save Changes</button>
+      <hr style="margin:15px 0;">
+      <p style="font-weight: bold; margin-bottom:10px;">Academic Links Control:</p>
+      <div class="form-group">
+        <label>Notes Drive/URL Link:</label>
+        <input type="text" id="adminNotesLink" placeholder="https://...">
+      </div>
+      <div class="form-group">
+        <label>Syllabus Drive/URL Link:</label>
+        <input type="text" id="adminSyllabusLink" placeholder="https://...">
+      </div>
+      <div class="form-group">
+        <label>Book Drive/URL Link:</label>
+        <input type="text" id="adminBookLink" placeholder="https://...">
+      </div>
+      <button class="btn-action" onclick="saveAdminSettings()">Save All Changes</button>
+      <button class="btn-action anon" style="margin-top:6px;" onclick="closeModal('adminPanelModal')">Close</button>
     </div>
   </div>
 
+  <!-- Pure JavaScript Logic -->
   <script>
-    let complaints = JSON.parse(localStorage.getItem('niter_complaints')) || [];
-    let currentUser = JSON.parse(localStorage.getItem('niter_user')) || null;
-    let siteNotice = localStorage.getItem('niter_notice') || "Welcome to NITER Campus Hub & Complaint Portal! Submit your complaint or feedback here.";
-    let siteLogo = localStorage.getItem('niter_logo') || "https://www.niter.edu.bd/images/logo.png";
-
+    // Initial Load
     window.onload = function() {
-      document.getElementById('siteNoticeText').innerText = siteNotice;
-      document.getElementById('headerLogo').src = siteLogo;
-      updateUserDisplay();
-      renderComplaints();
+      loadSettings();
+      loadComplaints();
     };
 
-    function updateUserDisplay() {
-      const display = document.getElementById('userInfoDisplay');
-      if(currentUser) {
-        display.innerText = `Logged in: ${currentUser.name} (${currentUser.id})`;
-        display.style.background = '#dcfce7';
-        display.style.color = '#15803d';
-      } else {
-        display.innerText = 'Not Logged In';
-        display.style.background = '#e2e8f0';
-        display.style.color = '#475569';
+    // Accordion Toggle Logic
+    function toggleAccordion(headerElement) {
+      const card = headerElement.parentElement;
+      const isActive = card.classList.contains('active');
+
+      document.querySelectorAll('.accordion-card').forEach(c => c.classList.remove('active'));
+
+      if(!isActive) {
+        card.classList.add('active');
       }
     }
 
     function openModal(id) { document.getElementById(id).style.display = 'flex'; }
     function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 
-    function saveVisitorLogin() {
-      const name = document.getElementById('visitorName').value.trim();
-      const id = document.getElementById('visitorId').value.trim();
-
-      if(!name || !id) {
-        alert('Please enter both Name and ID.');
-        return;
-      }
-
-      currentUser = { name, id };
-      localStorage.setItem('niter_user', JSON.stringify(currentUser));
-      updateUserDisplay();
-      closeModal('visitorModal');
-      alert('Login successful!');
-    }
-
-    function openComplainForm(isAnon) {
-      if(!isAnon && !currentUser) {
-        alert('Please login as Visitor first or select Anonymous Post.');
-        openModal('visitorModal');
-        return;
-      }
-      
-      document.getElementById('isAnonymousInput').value = isAnon;
-      document.getElementById('complainFormTitle').innerText = isAnon ? "Anonymous Post" : "Submit Public Complaint";
-      openModal('complainModal');
-    }
-
-    function submitComplain() {
-      const text = document.getElementById('complainText').value.trim();
-      const isAnon = document.getElementById('isAnonymousInput').value === "true";
-
-      if(!text) {
-        alert('Please enter complaint details.');
-        return;
-      }
-
-      const newComplain = {
-        author: isAnon ? "Anonymous User" : currentUser.name,
-        authorId: isAnon ? "Hidden" : currentUser.id,
-        text: text,
-        date: new Date().toLocaleDateString('en-US')
-      };
-
-      complaints.unshift(newComplain);
-      localStorage.setItem('niter_complaints', JSON.stringify(complaints));
-      
-      document.getElementById('complainText').value = '';
-      closeModal('complainModal');
-      renderComplaints();
-    }
-
-    function renderComplaints() {
+    // Complaints Logic (Using LocalStorage)
+    function loadComplaints() {
       const container = document.getElementById('complainContainer');
+      const complaints = JSON.parse(localStorage.getItem('niter_complaints')) || [];
+      
       container.innerHTML = '';
-
       if(complaints.length === 0) {
-        container.innerHTML = '<p style="text-align:center; color:#888; padding-top:20px;">No complaints found.</p>';
+        container.innerHTML = '<p style="text-align:center; color:#888; padding-top:20px;">No complaints submitted yet.</p>';
         return;
       }
 
-      complaints.forEach((item) => {
-        const card = document.createElement('div');
-        card.className = 'complain-card';
-        card.innerHTML = `
-          <div class="complain-header">
-            <span>👤 ${item.author} ${item.authorId !== 'Hidden' ? `(ID: ${item.authorId})` : ''}</span>
-            <span>📅 ${item.date}</span>
-          </div>
-          <div class="complain-text">${item.text}</div>
-        `;
-        container.appendChild(card);
+      complaints.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'complain-item';
+        div.innerHTML = `<strong>${item.author}</strong>: ${item.text}`;
+        container.appendChild(div);
       });
     }
 
-    function adminLogin() {
-      const user = document.getElementById('adminUser').value;
-      const pass = document.getElementById('adminPass').value;
-
-      if(user === 'niter15' && pass === '@580641') {
-        closeModal('adminModal');
-        document.getElementById('adminNoticeInput').value = siteNotice;
-        openModal('adminPanelModal');
-      } else {
-        alert('Invalid Username or Password!');
+    function openComplainForm(isAnon) {
+      const text = prompt(isAnon ? "Enter Anonymous Complaint:" : "Enter Complaint Details:");
+      if(text) {
+        const complaints = JSON.parse(localStorage.getItem('niter_complaints')) || [];
+        complaints.unshift({
+          author: isAnon ? "Anonymous" : "Student",
+          text: text
+        });
+        localStorage.setItem('niter_complaints', JSON.stringify(complaints));
+        loadComplaints();
       }
     }
 
-    function updateAdminSettings() {
-      const newNotice = document.getElementById('adminNoticeInput').value.trim();
-      const logoFile = document.getElementById('adminLogoFileInput').files[0];
-
-      if(newNotice) {
-        siteNotice = newNotice;
-        localStorage.setItem('niter_notice', siteNotice);
-        document.getElementById('siteNoticeText').innerText = siteNotice;
+    // Admin Panel Logic
+    function adminLogin() {
+      if(document.getElementById('adminUser').value === 'niter15' && document.getElementById('adminPass').value === '@580641') {
+        closeModal('adminModal');
+        openModal('adminPanelModal');
+      } else {
+        alert('Invalid Password!');
       }
+    }
+
+    function saveAdminSettings() {
+      const notice = document.getElementById('adminNoticeInput').value;
+      const notesUrl = document.getElementById('adminNotesLink').value;
+      const syllabusUrl = document.getElementById('adminSyllabusLink').value;
+      const bookUrl = document.getElementById('adminBookLink').value;
+      const logoFile = document.getElementById('adminLogoInput').files[0];
+
+      let settings = JSON.parse(localStorage.getItem('niter_settings')) || {};
+
+      if(notice) settings.notice = notice;
+      if(notesUrl) settings.notesUrl = notesUrl;
+      if(syllabusUrl) settings.syllabusUrl = syllabusUrl;
+      if(bookUrl) settings.bookUrl = bookUrl;
 
       if(logoFile) {
         const reader = new FileReader();
         reader.onload = function(e) {
-          siteLogo = e.target.result;
-          localStorage.setItem('niter_logo', siteLogo);
-          document.getElementById('headerLogo').src = siteLogo;
+          settings.logoUrl = e.target.result;
+          localStorage.setItem('niter_settings', JSON.stringify(settings));
+          loadSettings();
         };
         reader.readAsDataURL(logoFile);
+      } else {
+        localStorage.setItem('niter_settings', JSON.stringify(settings));
+        loadSettings();
       }
 
       closeModal('adminPanelModal');
-      alert('Settings updated successfully!');
+      alert('Updated Successfully!');
+    }
+
+    function loadSettings() {
+      const settings = JSON.parse(localStorage.getItem('niter_settings')) || {};
+      if(settings.logoUrl) document.getElementById('headerLogo').src = settings.logoUrl;
+      if(settings.notice) document.getElementById('siteNoticeText').innerText = settings.notice;
+      if(settings.notesUrl) document.getElementById('linkNotes').href = settings.notesUrl;
+      if(settings.syllabusUrl) document.getElementById('linkSyllabus').href = settings.syllabusUrl;
+      if(settings.bookUrl) document.getElementById('linkBook').href = settings.bookUrl;
     }
   </script>
 </body>
